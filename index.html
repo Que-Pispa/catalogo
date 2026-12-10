@@ -104,22 +104,45 @@
   .muestra:disabled { opacity: .35; cursor: not-allowed; }
   .muestra::after { content: attr(data-tooltip); position: absolute; z-index: 2; left: 50%; bottom: calc(100% + .55rem); transform: translate(-50%, .2rem); background: var(--tinta); color: var(--crema); border-radius: .35rem; padding: .25rem .5rem; font: 500 .75rem var(--texto); white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .12s, transform .12s; }
   .muestra:hover::after, .muestra:focus-visible::after { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
-  .visor { width: min(94vw, 900px); max-width: none; height: min(90vh, 760px); max-height: none; padding: 1rem; border: 0; border-radius: 1rem; background: var(--crema); color: var(--tinta); }
+  .visor { width: min(94vw, 760px); max-width: none; height: min(92vh, 860px); max-height: none; padding: 1.25rem; border: 0; border-radius: 1.5rem; background: var(--crema); color: var(--tinta); box-shadow: 0 18px 50px rgba(15, 29, 52, .35); }
   .visor::backdrop { background: rgba(15, 29, 52, .82); }
-  .visor-contenido { display: flex; flex-direction: column; gap: .75rem; height: 100%; }
-  .visor-acciones { display: flex; flex-direction: column; gap: .5rem; padding: .65rem; border-radius: .6rem; background: var(--azul); }
-  .visor-cabecera, .visor-zoom { display: flex; align-items: center; gap: .5rem; }
-  .visor-cabecera { justify-content: center; }
-  .visor-cabecera h2 { margin: 0; color: var(--crema); font: 400 clamp(1.2rem, 3vw, 1.5rem) var(--display); text-align: center; }
-  .visor-aviso { margin: 0; text-align: center; }
-  .visor-pie { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
-  .visor-zoom { grid-column: 1; justify-content: flex-start; }
-  .visor-navegacion { grid-column: 2; display: flex; justify-content: center; gap: .5rem; }
-  .visor-pie #visor-cerrar { grid-column: 3; justify-self: end; }
+  .visor-contenido { display: flex; flex-direction: column; gap: .8rem; height: 100%; }
+  .visor-cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .visor-textos { min-width: 0; }
+  .visor-cabecera h2 { margin: 0; color: var(--tinta); font: 400 clamp(1.35rem, 4vw, 1.9rem)/1.1 var(--display); }
+  .visor-detalle { margin: .25rem 0 0; font-size: .98rem; opacity: .85; }
+  .visor-redondo { display: inline-grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: var(--crema); color: var(--tinta); box-shadow: 0 3px 10px rgba(30, 58, 110, .22); cursor: pointer; transition: transform .15s, background .15s; -webkit-tap-highlight-color: transparent; }
+  .visor-redondo:hover { background: #fff; }
+  .visor-redondo:active { transform: scale(.92); }
+  .visor-redondo:focus-visible { outline: 3px solid var(--naranja); outline-offset: 2px; }
+  .visor-redondo[hidden] { display: none; }
+  .visor-redondo svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .visor-cerrar { background: transparent; box-shadow: none; }
+  .visor-cerrar:hover { background: var(--crema-oscuro); }
+  .visor-cerrar svg { width: 1.6rem; height: 1.6rem; }
+  .visor-marco { position: relative; flex: 1; min-height: 0; border-radius: 1.1rem; overflow: hidden; background: var(--azul); }
+  .visor-viewport { position: absolute; inset: 0; overflow: auto; display: flex; background: var(--azul); -webkit-overflow-scrolling: touch; }
+  .visor-imagen { position: relative; z-index: 0; display: block; flex: none; width: auto; height: auto; max-width: none; max-height: none; margin: auto; object-fit: contain; transform-origin: center; cursor: zoom-in; }
+  .visor.con-zoom .visor-imagen { cursor: zoom-out; }
+  .visor-zoom { position: absolute; top: .8rem; right: .8rem; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: .45rem; }
+  .visor-nivel { padding: .1rem .5rem; border-radius: 999px; background: var(--tinta); color: var(--crema); font-size: .78rem; font-weight: 700; }
+  .visor-nivel[hidden] { display: none; }
+  .visor-flecha { position: absolute; top: 50%; z-index: 2; transform: translateY(-50%); }
+  .visor-flecha:active { transform: translateY(-50%) scale(.92); }
+  .visor-flecha-izq { left: .8rem; }
+  .visor-flecha-der { right: .8rem; }
+  .visor-puntos { display: flex; justify-content: center; gap: .5rem; min-height: .7rem; }
+  .visor-puntos span { width: .65rem; height: .65rem; border-radius: 50%; background: rgba(30, 58, 110, .22); transition: background .2s, transform .2s; }
+  .visor-puntos span.activo { background: var(--tinta); transform: scale(1.15); }
+  .visor-miniaturas { display: flex; gap: .6rem; overflow-x: auto; padding: .2rem; scrollbar-width: none; }
+  .visor-miniaturas::-webkit-scrollbar { display: none; }
+  .visor-miniaturas:empty { display: none; }
+  .visor-miniaturas button { flex: none; width: 4.6rem; height: 4.6rem; padding: 0; border: 3px solid transparent; border-radius: .8rem; overflow: hidden; background: var(--azul); cursor: pointer; opacity: .7; transition: opacity .15s, border-color .15s; }
+  .visor-miniaturas button[aria-current="true"] { border-color: var(--tinta); opacity: 1; }
+  .visor-miniaturas img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .visor-aviso { margin: 0; font-size: .85rem; text-align: center; opacity: .75; }
   .visor-control { min-width: 2.5rem; border: 2px solid var(--tinta); border-radius: 999px; padding: .3rem .7rem; background: var(--tinta); color: var(--azul); font: inherit; cursor: pointer; }
   .visor-control:disabled { opacity: .45; cursor: not-allowed; }
-  .visor-viewport { position: relative; flex: 1; min-height: 0; overflow: auto; display: flex; border-radius: .6rem; background: var(--crema); }
-  .visor-imagen { position: relative; z-index: 0; display: block; flex: none; width: auto; height: auto; max-width: none; max-height: none; margin: auto; object-fit: contain; transform-origin: center; cursor: crosshair; }
   .visor-lupa { display: none; position: absolute; z-index: 1; width: 180px; height: 180px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 2px 12px rgba(0, 0, 0, .45); background-repeat: no-repeat; pointer-events: none; }
   .modo-encuadre .foto { cursor: crosshair; outline: 3px dashed var(--naranja); outline-offset: 3px; }
   .encuadre-editor { width: min(92vw, 560px); max-width: none; max-height: 94vh; overflow-y: auto; scroll-behavior: auto; padding: 1rem; border: 0; border-radius: 1rem; background: var(--crema); color: var(--tinta); }
@@ -157,14 +180,14 @@
 
   /* Celular: dos productos por fila y todo más compacto */
   @media (max-width: 600px) {
-    .visor-contenido { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; gap: .5rem; }
-    .visor-acciones { grid-column: 1 / -1; }
-    .visor-pie { display: contents; }
-    .visor-zoom { grid-column: 1 / -1; grid-row: 2; justify-self: start; width: 100%; flex-wrap: wrap; }
-    .visor-zoom #zoom-restablecer { margin-left: auto; }
-    .visor-viewport { grid-column: 1 / -1; grid-row: 3; }
-    .visor-navegacion { grid-column: 2; grid-row: 4; justify-self: center; }
-    .visor-pie #visor-cerrar { grid-column: 3; grid-row: 4; }
+    .visor { width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 1rem .9rem calc(.9rem + env(safe-area-inset-bottom)); border-radius: 0; }
+    .visor-contenido { gap: .65rem; }
+    .visor-redondo { width: 2.6rem; height: 2.6rem; }
+    .visor-flecha-izq { left: .55rem; }
+    .visor-flecha-der { right: .55rem; }
+    .visor-zoom { top: .55rem; right: .55rem; }
+    .visor-miniaturas { justify-content: flex-start; }
+    .visor-miniaturas button { width: 4rem; height: 4rem; }
     .portada { padding: 1rem 1rem 1.75rem; }
     .marca .logo-principal { width: min(62vw, 260px); }
     .bajada { font-size: 1rem; margin-top: .6rem; }
@@ -240,29 +263,39 @@ if (!new URLSearchParams(location.search).has("editar")) document.getElementById
 
 <dialog class="visor" id="visor" aria-labelledby="visor-titulo">
   <div class="visor-contenido">
-    <div class="visor-acciones">
-      <div class="visor-cabecera">
+    <div class="visor-cabecera">
+      <div class="visor-textos">
         <h2 id="visor-titulo">Vista ampliada</h2>
+        <p class="visor-detalle" id="visor-detalle" hidden></p>
       </div>
-      <p class="visor-aviso">Mové el cursor sobre la imagen para ver detalles.</p>
+      <button class="visor-redondo visor-cerrar" id="visor-cerrar" type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
-    <div class="visor-viewport">
-      <img class="visor-imagen" id="visor-imagen" alt="">
-      <div class="visor-lupa" id="visor-lupa" aria-hidden="true"></div>
-    </div>
-    <div class="visor-pie">
+    <div class="visor-marco">
+      <div class="visor-viewport">
+        <img class="visor-imagen" id="visor-imagen" alt="">
+        <div class="visor-lupa" id="visor-lupa" aria-hidden="true"></div>
+      </div>
       <div class="visor-zoom" aria-label="Controles de zoom">
-        <button class="visor-control" id="zoom-menos" type="button" aria-label="Alejar">−</button>
-        <output id="zoom-nivel" aria-live="polite">100%</output>
-        <button class="visor-control" id="zoom-mas" type="button" aria-label="Acercar">+</button>
-        <button class="visor-control" id="zoom-restablecer" type="button">Restablecer</button>
+        <button class="visor-redondo" id="zoom-mas" type="button" aria-label="Acercar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M10.5 7.8v5.4M7.8 10.5h5.4"/></svg>
+        </button>
+        <button class="visor-redondo" id="zoom-menos" type="button" aria-label="Alejar" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M7.8 10.5h5.4"/></svg>
+        </button>
+        <output class="visor-nivel" id="zoom-nivel" aria-live="polite" hidden>100%</output>
       </div>
-      <div class="visor-navegacion" aria-label="Cambiar foto">
-        <button class="visor-control" id="visor-anterior" type="button" aria-label="Foto anterior" hidden>‹</button>
-        <button class="visor-control" id="visor-siguiente" type="button" aria-label="Foto siguiente" hidden>›</button>
-      </div>
-      <button class="visor-control" id="visor-cerrar" type="button">Cerrar</button>
+      <button class="visor-redondo visor-flecha visor-flecha-izq" id="visor-anterior" type="button" aria-label="Foto anterior" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button class="visor-redondo visor-flecha visor-flecha-der" id="visor-siguiente" type="button" aria-label="Foto siguiente" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
     </div>
+    <div class="visor-puntos" id="visor-puntos" aria-hidden="true"></div>
+    <div class="visor-miniaturas" id="visor-miniaturas" aria-label="Elegir foto"></div>
+    <p class="visor-aviso" id="visor-aviso">Mové el cursor sobre la imagen para ver detalles.</p>
   </div>
 </dialog>
 
@@ -574,6 +607,10 @@ const $visorLupa = document.getElementById("visor-lupa");
 const $zoomNivel = document.getElementById("zoom-nivel");
 const $zoomMenos = document.getElementById("zoom-menos");
 const $zoomMas = document.getElementById("zoom-mas");
+const $visorDetalle = document.getElementById("visor-detalle");
+const $visorPuntos = document.getElementById("visor-puntos");
+const $visorMiniaturas = document.getElementById("visor-miniaturas");
+const $visorAviso = document.getElementById("visor-aviso");
 const $visorAnterior = document.getElementById("visor-anterior");
 const $visorSiguiente = document.getElementById("visor-siguiente");
 const $encuadreModo = document.getElementById("encuadre-modo");
@@ -905,16 +942,24 @@ function establecerZoom(nivel) {
   zoomActual = Math.min(4, Math.max(1, nivel));
   ajustarTamanoImagen();
   $zoomNivel.textContent = `${Math.round(zoomActual * 100)}%`;
-  $zoomMenos.disabled = zoomActual === 1;
+  $zoomNivel.hidden = zoomActual === 1;
+  $zoomMenos.hidden = zoomActual === 1;
   $zoomMas.disabled = zoomActual === 4;
+  $visor.classList.toggle("con-zoom", zoomActual > 1);
   ocultarLupa();
+  centrarZoom();
+}
+
+function centrarZoom() {
+  $visorViewport.scrollLeft = ($visorViewport.scrollWidth - $visorViewport.clientWidth) / 2;
+  $visorViewport.scrollTop = ($visorViewport.scrollHeight - $visorViewport.clientHeight) / 2;
 }
 
 function ajustarTamanoImagen() {
   if (!$visorImagen.naturalWidth || !$visorImagen.naturalHeight) return;
 
-  const anchoDisponible = Math.max(1, $visorViewport.clientWidth - 16);
-  const altoDisponible = Math.max(1, $visorViewport.clientHeight - 16);
+  const anchoDisponible = Math.max(1, $visorViewport.clientWidth);
+  const altoDisponible = Math.max(1, $visorViewport.clientHeight);
   const escalaBase = Math.min(
     anchoDisponible / $visorImagen.naturalWidth,
     altoDisponible / $visorImagen.naturalHeight
@@ -923,36 +968,75 @@ function ajustarTamanoImagen() {
   $visorImagen.style.height = `${Math.round($visorImagen.naturalHeight * escalaBase * zoomActual)}px`;
 }
 
-function abrirVisor(imagen, fotos = [imagen.currentSrc || imagen.src], alt = imagen.alt) {
+const esTactil = matchMedia("(hover: none), (pointer: coarse)").matches;
+$visorAviso.textContent = esTactil
+  ? "Tocá la lupa o hacé doble toque en la foto para acercar."
+  : "Mové el cursor sobre la foto para ver detalles. Doble clic o la lupa para acercar.";
+
+function abrirVisor(imagen, fotos = [imagen.currentSrc || imagen.src], alt = imagen.alt, detalle = "") {
   fotosVisor = fotos;
-  indiceFotoVisor = 0;
-  $visorAnterior.hidden = fotosVisor.length < 2;
-  $visorSiguiente.hidden = fotosVisor.length < 2;
+  const actual = imagen.currentSrc || imagen.src;
+  indiceFotoVisor = Math.max(0, fotosVisor.indexOf(actual));
+  const variasFotos = fotosVisor.length > 1;
+  $visorAnterior.hidden = !variasFotos;
+  $visorSiguiente.hidden = !variasFotos;
+  $visorDetalle.textContent = detalle;
+  $visorDetalle.hidden = !detalle;
+  $visorPuntos.innerHTML = variasFotos ? fotosVisor.map(() => "<span></span>").join("") : "";
+  $visorMiniaturas.innerHTML = variasFotos ? fotosVisor.map((foto, i) =>
+    `<button type="button" data-indice="${i}" aria-label="Ver foto ${i + 1} de ${fotosVisor.length}"><img src="${foto}" alt="" loading="lazy"></button>`).join("") : "";
   actualizarFotoVisor(alt);
-  establecerZoom(1);
   $visor.showModal();
-  ajustarTamanoImagen();
+  establecerZoom(1);
 }
 
 function actualizarFotoVisor(alt = $visorImagen.alt) {
   $visorImagen.src = fotosVisor[indiceFotoVisor];
   $visorImagen.alt = alt;
   $visorTitulo.textContent = alt || "Vista ampliada";
+  $visorPuntos.querySelectorAll("span").forEach((punto, i) => punto.classList.toggle("activo", i === indiceFotoVisor));
+  $visorMiniaturas.querySelectorAll("button").forEach((boton, i) => {
+    boton.setAttribute("aria-current", i === indiceFotoVisor ? "true" : "false");
+    if (i === indiceFotoVisor) boton.scrollIntoView({ block: "nearest", inline: "nearest" });
+  });
 }
 
-function cambiarFotoVisor(delta) {
-  indiceFotoVisor = (indiceFotoVisor + delta + fotosVisor.length) % fotosVisor.length;
+function irAFotoVisor(indice) {
+  indiceFotoVisor = (indice + fotosVisor.length) % fotosVisor.length;
   actualizarFotoVisor();
   establecerZoom(1);
 }
 
-$zoomMenos.addEventListener("click", () => establecerZoom(zoomActual - .25));
-$zoomMas.addEventListener("click", () => establecerZoom(zoomActual + .25));
+function cambiarFotoVisor(delta) {
+  irAFotoVisor(indiceFotoVisor + delta);
+}
+
+$zoomMenos.addEventListener("click", () => establecerZoom(1));
+$zoomMas.addEventListener("click", () => establecerZoom(zoomActual === 1 ? 2 : zoomActual + 1));
 $visorAnterior.addEventListener("click", () => cambiarFotoVisor(-1));
 $visorSiguiente.addEventListener("click", () => cambiarFotoVisor(1));
-document.getElementById("zoom-restablecer").addEventListener("click", () => establecerZoom(1));
+$visorMiniaturas.addEventListener("click", event => {
+  const boton = event.target.closest("button[data-indice]");
+  if (boton) irAFotoVisor(Number(boton.dataset.indice));
+});
 document.getElementById("visor-cerrar").addEventListener("click", () => $visor.close());
-$visorImagen.addEventListener("load", ajustarTamanoImagen);
+$visor.addEventListener("keydown", event => {
+  if (fotosVisor.length < 2) return;
+  if (event.key === "ArrowLeft") cambiarFotoVisor(-1);
+  if (event.key === "ArrowRight") cambiarFotoVisor(1);
+});
+let toqueInicio = null;
+$visorViewport.addEventListener("touchstart", event => {
+  toqueInicio = event.touches.length === 1 && zoomActual === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+}, { passive: true });
+$visorViewport.addEventListener("touchend", event => {
+  if (!toqueInicio || fotosVisor.length < 2) return;
+  const dx = event.changedTouches[0].clientX - toqueInicio.x;
+  const dy = event.changedTouches[0].clientY - toqueInicio.y;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) cambiarFotoVisor(dx < 0 ? 1 : -1);
+  toqueInicio = null;
+});
+$visorImagen.addEventListener("load", () => { ajustarTamanoImagen(); centrarZoom(); });
 $visorImagen.addEventListener("dblclick", () => establecerZoom(zoomActual === 1 ? 2 : 1));
 $visor.addEventListener("click", event => {
   if (event.target === $visor) $visor.close();
@@ -1103,7 +1187,7 @@ function dibujar() {
         ...(p.fotosExtra || []),
         FOTO_FINAL_PRODUCTOS,
       ].map(foto => new URL(foto, imagen.baseURI).href);
-      abrirVisor(imagen, [...new Set(fotos)], p.nombre);
+      abrirVisor(imagen, [...new Set(fotos)], p.nombre, p.detalle || "");
     });
   });
 }
