@@ -107,21 +107,22 @@
   .visor { width: min(94vw, 760px); max-width: none; height: min(92vh, 860px); max-height: none; padding: 1.25rem; border: 0; border-radius: 1.5rem; background: var(--crema); color: var(--tinta); box-shadow: 0 18px 50px rgba(15, 29, 52, .35); }
   .visor::backdrop { background: rgba(15, 29, 52, .82); }
   .visor-contenido { display: flex; flex-direction: column; gap: .8rem; height: 100%; }
-  .visor-cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .visor-cabecera { position: relative; display: flex; align-items: center; justify-content: center; gap: 1rem; padding: .7rem 3.4rem; min-height: 3.6rem; border-radius: .9rem; background: var(--azul); text-align: center; }
   .visor-textos { min-width: 0; }
-  .visor-cabecera h2 { margin: 0; color: var(--tinta); font: 400 clamp(1.35rem, 4vw, 1.9rem)/1.1 var(--display); }
-  .visor-detalle { margin: .25rem 0 0; font-size: .98rem; opacity: .85; }
-  .visor-redondo { display: inline-grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: var(--crema); color: var(--tinta); box-shadow: 0 3px 10px rgba(30, 58, 110, .22); cursor: pointer; transition: transform .15s, background .15s; -webkit-tap-highlight-color: transparent; }
+  .visor-cabecera h2 { margin: 0; color: var(--crema); font: 400 clamp(1.35rem, 4vw, 1.9rem)/1.1 var(--display); }
+  .visor-detalle { margin: .2rem 0 0; color: var(--tinta); font-size: .95rem; }
+  .visor-redondo { display: inline-grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; padding: 0; border: 2px solid var(--azul); border-radius: 50%; background: var(--crema); color: var(--tinta); box-shadow: 0 3px 10px rgba(30, 58, 110, .22); cursor: pointer; transition: transform .15s, background .15s; -webkit-tap-highlight-color: transparent; }
   .visor-redondo:hover { background: #fff; }
   .visor-redondo:active { transform: scale(.92); }
   .visor-redondo:focus-visible { outline: 3px solid var(--naranja); outline-offset: 2px; }
   .visor-redondo[hidden] { display: none; }
   .visor-redondo svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .visor-cerrar { background: transparent; box-shadow: none; }
-  .visor-cerrar:hover { background: var(--crema-oscuro); }
+  .visor-cerrar { border: 0; position: absolute; top: 50%; right: .55rem; width: 2.5rem; height: 2.5rem; transform: translateY(-50%); background: transparent; box-shadow: none; color: var(--tinta); }
+  .visor-cerrar:active { transform: translateY(-50%) scale(.92); }
+  .visor-cerrar:hover { background: rgba(255, 248, 205, .45); }
   .visor-cerrar svg { width: 1.6rem; height: 1.6rem; }
-  .visor-marco { position: relative; flex: 1; min-height: 0; border-radius: 1.1rem; overflow: hidden; background: var(--azul); }
-  .visor-viewport { position: absolute; inset: 0; overflow: auto; display: flex; background: var(--azul); -webkit-overflow-scrolling: touch; }
+  .visor-marco { position: relative; flex: 1; min-height: 0; border-radius: 1.1rem; overflow: hidden; background: var(--crema); }
+  .visor-viewport { position: absolute; inset: 0; overflow: auto; display: flex; background: var(--crema); -webkit-overflow-scrolling: touch; }
   .visor-imagen { position: relative; z-index: 0; display: block; flex: none; width: auto; height: auto; max-width: none; max-height: none; margin: auto; object-fit: contain; transform-origin: center; cursor: zoom-in; }
   .visor.con-zoom .visor-imagen { cursor: zoom-out; }
   .visor-zoom { position: absolute; top: .8rem; right: .8rem; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: .45rem; }
@@ -137,7 +138,7 @@
   .visor-miniaturas { display: flex; gap: .6rem; overflow-x: auto; padding: .2rem; scrollbar-width: none; }
   .visor-miniaturas::-webkit-scrollbar { display: none; }
   .visor-miniaturas:empty { display: none; }
-  .visor-miniaturas button { flex: none; width: 4.6rem; height: 4.6rem; padding: 0; border: 3px solid transparent; border-radius: .8rem; overflow: hidden; background: var(--azul); cursor: pointer; opacity: .7; transition: opacity .15s, border-color .15s; }
+  .visor-miniaturas button { flex: none; width: 4.6rem; height: 4.6rem; padding: 0; border: 3px solid transparent; border-radius: .8rem; overflow: hidden; background: var(--crema-oscuro); cursor: pointer; opacity: .7; transition: opacity .15s, border-color .15s; }
   .visor-miniaturas button[aria-current="true"] { border-color: var(--tinta); opacity: 1; }
   .visor-miniaturas img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .visor-aviso { margin: 0; font-size: .85rem; text-align: center; opacity: .75; }
