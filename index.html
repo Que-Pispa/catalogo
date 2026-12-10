@@ -1104,6 +1104,15 @@ function mensajeConsulta(card) {
   return `¡Hola Pispa! ♡ Quiero consultar por: ${p.nombre}${opciones ? ` (${opciones})` : ""}, ${pesos.format(p.precio)}. ¿Está disponible?${foto ? `\nFoto: ${encodeURI(decodeURI(foto))}` : ""}`;
 }
 
+function instruccionPegar() {
+  const ua = navigator.userAgent;
+  const esIphone = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (esIphone) return "En el chat de Instagram, tocá la caja de texto y después el mensaje que aparece arriba del teclado (o mantené apretado y elegí «Pegar»).";
+  if (/Android/i.test(ua)) return "En el chat de Instagram, tocá el mensaje que aparece arriba del teclado, o mantené apretada la caja de texto y elegí «Pegar».";
+  const atajo = /Mac/i.test(navigator.platform) ? "Cmd + V" : "Ctrl + V";
+  return `En el chat de Instagram, hacé clic en la caja de texto y pegalo con ${atajo}.`;
+}
+
 function copiarTexto(texto) {
   if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(texto);
   const area = document.createElement("textarea");
@@ -1122,13 +1131,13 @@ $grilla.addEventListener("click", evento => {
   if (!boton) return;
   const texto = mensajeConsulta(boton.closest(".producto"));
   copiarTexto(texto).then(() => {
-    $avisoDm.textContent = "Copiamos tu mensaje ♡ Pegalo en el chat de Instagram para enviarlo.";
+    $avisoDm.textContent = `Copiamos tu mensaje ♡ ${instruccionPegar()}`;
   }).catch(() => {
     $avisoDm.textContent = `Escribinos: "${texto}"`;
   }).finally(() => {
     $avisoDm.hidden = false;
     clearTimeout(temporizadorAvisoDm);
-    temporizadorAvisoDm = setTimeout(() => { $avisoDm.hidden = true; }, 6000);
+    temporizadorAvisoDm = setTimeout(() => { $avisoDm.hidden = true; }, 12000);
   });
 });
 </script>
