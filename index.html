@@ -151,6 +151,32 @@
     .flor-fondo { width: clamp(60px, 17vw, 74px); }
   }
 
+  /* Celular: dos productos por fila y todo más compacto */
+  @media (max-width: 600px) {
+    .portada { padding: 1rem 1rem 1.75rem; }
+    .marca .logo-principal { width: min(62vw, 260px); }
+    .bajada { font-size: 1rem; margin-top: .6rem; }
+    .flores-controles { display: none; }
+    .filtros { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; gap: .45rem; padding: 1.1rem 1rem .6rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .filtros::-webkit-scrollbar { display: none; }
+    .filtros button { flex: none; font-size: .9rem; padding: .4rem .95rem; border-width: 2px; }
+    .buscador { padding: .25rem 1rem 0; }
+    .buscador input { padding: .55rem 1rem; border-width: 2px; }
+    main { padding: 1rem .75rem 2.5rem; }
+    .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem .75rem; }
+    .producto h2 { font-size: 1.05rem; margin-top: .6rem; }
+    .detalle { font-size: .8rem; line-height: 1.35; }
+    .variantes, .variantes-metal { grid-template-columns: 1fr; gap: .45rem; margin-top: .5rem; }
+    .variante-campo { font-size: .75rem; gap: .3rem; }
+    .muestras { gap: .35rem; }
+    .muestra { width: 1.55rem; height: 1.55rem; }
+    .muestra-metal { width: 1.35rem; height: 1.35rem; }
+    .muestra::after { display: none; }
+    .precio { font-size: 1rem; margin: .45rem 0 .6rem; }
+    .consultar { align-self: stretch; text-align: center; font-size: .85rem; padding: .55rem .5rem; }
+    footer { padding: 2rem 1rem; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .marca { animation: none; }
     .foto { transition: none; }
