@@ -11,17 +11,17 @@
 <meta property="og:site_name" content="Pispa">
 <meta property="og:title" content="Pispa | Collares, aritos y pulseras">
 <meta property="og:description" content="Descubrí el catálogo de Pispa: collares, aritos y pulseras con mucho color.">
-<meta property="og:url" content="https://www.pispa.com.ar/">
-<meta property="og:image" content="https://www.pispa.com.ar/og-pispa.png">
-<meta property="og:image:secure_url" content="https://www.pispa.com.ar/og-pispa.png">
+<meta property="og:url" content="https://que-pispa.github.io/catalogo/">
+<meta property="og:image" content="https://que-pispa.github.io/catalogo/og-pispa-p.png">
+<meta property="og:image:secure_url" content="https://que-pispa.github.io/catalogo/og-pispa-p.png">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo de Pispa sobre fondo azul">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="Logo de Pispa: la P con la flor sobre fondo azul">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Pispa | Collares, aritos y pulseras">
 <meta name="twitter:description" content="Descubrí el catálogo de Pispa: collares, aritos y pulseras con mucho color.">
-<meta name="twitter:image" content="https://www.pispa.com.ar/og-pispa.png">
+<meta name="twitter:image" content="https://que-pispa.github.io/catalogo/og-pispa-p.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -109,13 +109,17 @@
   .visor-contenido { display: flex; flex-direction: column; gap: .75rem; height: 100%; }
   .visor-acciones { display: flex; flex-direction: column; gap: .5rem; padding: .65rem; border-radius: .6rem; background: var(--azul); }
   .visor-cabecera, .visor-zoom { display: flex; align-items: center; gap: .5rem; }
-  .visor-cabecera { justify-content: space-between; }
-  .visor-cabecera h2 { margin: 0; font: 700 1.2rem var(--texto); }
-  .visor-zoom { justify-content: center; }
+  .visor-cabecera { justify-content: center; }
+  .visor-cabecera h2 { margin: 0; color: var(--crema); font: 400 clamp(1.2rem, 3vw, 1.5rem) var(--display); text-align: center; }
+  .visor-aviso { margin: 0; text-align: center; }
+  .visor-pie { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
+  .visor-zoom { grid-column: 1; justify-content: flex-start; }
+  .visor-navegacion { grid-column: 2; display: flex; justify-content: center; gap: .5rem; }
+  .visor-pie #visor-cerrar { grid-column: 3; justify-self: end; }
   .visor-control { min-width: 2.5rem; border: 2px solid var(--tinta); border-radius: 999px; padding: .3rem .7rem; background: var(--tinta); color: var(--azul); font: inherit; cursor: pointer; }
   .visor-control:disabled { opacity: .45; cursor: not-allowed; }
   .visor-viewport { position: relative; flex: 1; min-height: 0; overflow: auto; display: flex; border-radius: .6rem; background: var(--crema); }
-  .visor-imagen { display: block; flex: none; width: auto; height: auto; max-width: none; max-height: none; margin: auto; object-fit: contain; transform-origin: center; cursor: crosshair; }
+  .visor-imagen { position: relative; z-index: 0; display: block; flex: none; width: auto; height: auto; max-width: none; max-height: none; margin: auto; object-fit: contain; transform-origin: center; cursor: crosshair; }
   .visor-lupa { display: none; position: absolute; z-index: 1; width: 180px; height: 180px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 2px 12px rgba(0, 0, 0, .45); background-repeat: no-repeat; pointer-events: none; }
   .modo-encuadre .foto { cursor: crosshair; outline: 3px dashed var(--naranja); outline-offset: 3px; }
   .encuadre-editor { width: min(92vw, 560px); max-width: none; max-height: 94vh; overflow-y: auto; scroll-behavior: auto; padding: 1rem; border: 0; border-radius: 1rem; background: var(--crema); color: var(--tinta); }
@@ -153,6 +157,14 @@
 
   /* Celular: dos productos por fila y todo más compacto */
   @media (max-width: 600px) {
+    .visor-contenido { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; gap: .5rem; }
+    .visor-acciones { grid-column: 1 / -1; }
+    .visor-pie { display: contents; }
+    .visor-zoom { grid-column: 1 / -1; grid-row: 2; justify-self: start; width: 100%; flex-wrap: wrap; }
+    .visor-zoom #zoom-restablecer { margin-left: auto; }
+    .visor-viewport { grid-column: 1 / -1; grid-row: 3; }
+    .visor-navegacion { grid-column: 2; grid-row: 4; justify-self: center; }
+    .visor-pie #visor-cerrar { grid-column: 3; grid-row: 4; }
     .portada { padding: 1rem 1rem 1.75rem; }
     .marca .logo-principal { width: min(62vw, 260px); }
     .bajada { font-size: 1rem; margin-top: .6rem; }
@@ -231,21 +243,25 @@ if (!new URLSearchParams(location.search).has("editar")) document.getElementById
     <div class="visor-acciones">
       <div class="visor-cabecera">
         <h2 id="visor-titulo">Vista ampliada</h2>
-        <button class="visor-control" id="visor-anterior" type="button" aria-label="Foto anterior" hidden>‹</button>
-        <button class="visor-control" id="visor-siguiente" type="button" aria-label="Foto siguiente" hidden>›</button>
-        <button class="visor-control" id="visor-cerrar" type="button">Cerrar</button>
       </div>
+      <p class="visor-aviso">Mové el cursor sobre la imagen para ver detalles.</p>
+    </div>
+    <div class="visor-viewport">
+      <img class="visor-imagen" id="visor-imagen" alt="">
+      <div class="visor-lupa" id="visor-lupa" aria-hidden="true"></div>
+    </div>
+    <div class="visor-pie">
       <div class="visor-zoom" aria-label="Controles de zoom">
         <button class="visor-control" id="zoom-menos" type="button" aria-label="Alejar">−</button>
         <output id="zoom-nivel" aria-live="polite">100%</output>
         <button class="visor-control" id="zoom-mas" type="button" aria-label="Acercar">+</button>
         <button class="visor-control" id="zoom-restablecer" type="button">Restablecer</button>
-        <span>Mové el cursor sobre la imagen para ver detalles.</span>
       </div>
-    </div>
-    <div class="visor-viewport">
-      <img class="visor-imagen" id="visor-imagen" alt="">
-      <div class="visor-lupa" id="visor-lupa" aria-hidden="true"></div>
+      <div class="visor-navegacion" aria-label="Cambiar foto">
+        <button class="visor-control" id="visor-anterior" type="button" aria-label="Foto anterior" hidden>‹</button>
+        <button class="visor-control" id="visor-siguiente" type="button" aria-label="Foto siguiente" hidden>›</button>
+      </div>
+      <button class="visor-control" id="visor-cerrar" type="button">Cerrar</button>
     </div>
   </div>
 </dialog>
