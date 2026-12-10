@@ -1106,9 +1106,10 @@ function mensajeConsulta(card) {
 
 function instruccionPegar() {
   const ua = navigator.userAgent;
-  const esIphone = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const esAndroid = /Android/i.test(ua);
+  const esIphone = !esAndroid && (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
   if (esIphone) return "En el chat de Instagram, tocá la caja de texto y después el mensaje que aparece arriba del teclado (o mantené apretado y elegí «Pegar»).";
-  if (/Android/i.test(ua)) return "En el chat de Instagram, tocá el mensaje que aparece arriba del teclado, o mantené apretada la caja de texto y elegí «Pegar».";
+  if (esAndroid) return "En el chat de Instagram, tocá el mensaje que aparece arriba del teclado, o mantené apretada la caja de texto y elegí «Pegar».";
   const atajo = /Mac/i.test(navigator.platform) ? "Cmd + V" : "Ctrl + V";
   return `En el chat de Instagram, hacé clic en la caja de texto y pegalo con ${atajo}.`;
 }
