@@ -137,6 +137,7 @@
   .precio { position: relative; z-index: 4; font-weight: 700; font-size: 1.15rem; margin: .5rem 0 .9rem; }
   .consultar { position: relative; z-index: 4; margin-top: auto; align-self: flex-start; font: inherit; font-weight: 700; text-decoration: none; background: var(--naranja); color: #fff; border-radius: 999px; padding: .6rem 1.3rem; transition: background .15s; }
   .consultar:hover { background: #A94211; }
+  .aviso-dm { position: fixed; z-index: 50; left: 50%; bottom: 1.25rem; transform: translateX(-50%); max-width: min(92vw, 420px); background: var(--tinta); color: var(--crema); border-radius: .8rem; padding: .75rem 1rem; font-weight: 500; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
   .vacio { position: relative; z-index: 4; text-align: center; padding: 3rem 0; font-weight: 500; }
 
   /* Pie */
@@ -968,7 +969,7 @@ function dibujar() {
         <p class="detalle">${escapar(!foto && p.variantes ? "Elegí un color para ver la foto." : p.detalle)}</p>
         ${selectores}
         <p class="precio">${pesos.format(p.precio)}</p>
-        <a class="consultar" href="${INSTAGRAM_DM}" target="_blank" rel="noopener">Consultar por DM</a>
+        <a class="consultar" href="${INSTAGRAM_DM}" target="_blank" rel="noopener" data-consultar>Consultar por DM</a>
       </li>`;
   }).join("");
 
@@ -1083,6 +1084,52 @@ document.getElementById("dm-footer").href = INSTAGRAM_DM;
 document.getElementById("ig").href = INSTAGRAM;
 $buscar.addEventListener("input", dibujar);
 dibujar();
+
+// Mensaje prearmado para "Consultar por DM".
+// Instagram no permite precargar texto en el chat, así que lo copiamos al portapapeles
+// y avisamos a la persona para que lo pegue.
+const $avisoDm = document.createElement("p");
+$avisoDm.className = "aviso-dm";
+$avisoDm.setAttribute("role", "status");
+$avisoDm.hidden = true;
+document.body.append($avisoDm);
+let temporizadorAvisoDm;
+
+function mensajeConsulta(card) {
+  const p = PRODUCTOS[Number(card.dataset.producto)];
+  const color = card.querySelector('[data-color][aria-pressed="true"]')?.dataset.color;
+  const metal = card.querySelector('[data-metal][aria-pressed="true"]')?.dataset.metal;
+  const opciones = [color && `color ${color}`, metal && metal.toLowerCase()].filter(Boolean).join(", ");
+  return `¡Hola Pispa! ♡ Quiero consultar por: ${p.nombre}${opciones ? ` (${opciones})` : ""}, ${pesos.format(p.precio)}. ¿Está disponible?`;
+}
+
+function copiarTexto(texto) {
+  if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(texto);
+  const area = document.createElement("textarea");
+  area.value = texto;
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.append(area);
+  area.select();
+  const ok = document.execCommand("copy");
+  area.remove();
+  return ok ? Promise.resolve() : Promise.reject();
+}
+
+$grilla.addEventListener("click", evento => {
+  const boton = evento.target.closest("[data-consultar]");
+  if (!boton) return;
+  const texto = mensajeConsulta(boton.closest(".producto"));
+  copiarTexto(texto).then(() => {
+    $avisoDm.textContent = "Copiamos tu mensaje ♡ Pegalo en el chat de Instagram para enviarlo.";
+  }).catch(() => {
+    $avisoDm.textContent = `Escribinos: "${texto}"`;
+  }).finally(() => {
+    $avisoDm.hidden = false;
+    clearTimeout(temporizadorAvisoDm);
+    temporizadorAvisoDm = setTimeout(() => { $avisoDm.hidden = true; }, 6000);
+  });
+});
 </script>
 </body>
 </html>
