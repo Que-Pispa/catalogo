@@ -1100,7 +1100,8 @@ function mensajeConsulta(card) {
   const color = card.querySelector('[data-color][aria-pressed="true"]')?.dataset.color;
   const metal = card.querySelector('[data-metal][aria-pressed="true"]')?.dataset.metal;
   const opciones = [color && `color ${color}`, metal && metal.toLowerCase()].filter(Boolean).join(", ");
-  return `¡Hola Pispa! ♡ Quiero consultar por: ${p.nombre}${opciones ? ` (${opciones})` : ""}, ${pesos.format(p.precio)}. ¿Está disponible?`;
+  const foto = card.querySelector(".foto img")?.src;
+  return `¡Hola Pispa! ♡ Quiero consultar por: ${p.nombre}${opciones ? ` (${opciones})` : ""}, ${pesos.format(p.precio)}. ¿Está disponible?${foto ? `\nFoto: ${encodeURI(decodeURI(foto))}` : ""}`;
 }
 
 function copiarTexto(texto) {
