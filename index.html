@@ -172,8 +172,43 @@
   .aviso-dm { position: fixed; z-index: 50; left: 50%; bottom: 1.25rem; transform: translateX(-50%); max-width: min(92vw, 420px); background: var(--tinta); color: var(--crema); border-radius: .8rem; padding: .75rem 1rem; font-weight: 500; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
   .vacio { position: relative; z-index: 4; text-align: center; padding: 3rem 0; font-weight: 500; }
 
+  /* Carrito */
+  .acciones-producto { position: relative; z-index: 4; margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; }
+  .acciones-producto .consultar { margin-top: 0; }
+  .agregar { font: inherit; font-weight: 700; border: 0; cursor: pointer; }
+  .agregar.agregado { background: var(--tinta); }
+  .consultar-link { font-size: .85rem; font-weight: 500; color: var(--tinta); text-underline-offset: 2px; }
+  .carrito-boton { position: fixed; z-index: 40; right: 1.1rem; bottom: calc(1.1rem + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: .5rem; border: 0; border-radius: 999px; padding: .75rem 1.15rem; background: var(--tinta); color: var(--crema); font: 700 1rem var(--texto); box-shadow: 0 4px 16px rgba(0,0,0,.28); cursor: pointer; }
+  .carrito-boton svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .carrito-boton .contador { min-width: 1.5rem; height: 1.5rem; border-radius: 999px; padding: 0 .35rem; background: var(--naranja); color: #fff; font-size: .85rem; line-height: 1.5rem; text-align: center; }
+  .carrito-boton.salto { animation: salto .35s ease; }
+  @keyframes salto { 50% { transform: scale(1.12); } }
+  .carrito { width: min(94vw, 480px); max-height: 90vh; padding: 0; border: 0; border-radius: 1rem; background: var(--crema); color: var(--tinta); }
+  .carrito::backdrop { background: rgba(15, 29, 52, .7); }
+  .carrito-contenido { display: flex; flex-direction: column; max-height: 90vh; }
+  .carrito-cabecera { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: 1rem 1rem .6rem; }
+  .carrito-cabecera h2 { margin: 0; font: 400 1.6rem var(--display); }
+  .carrito-lista { list-style: none; margin: 0; padding: 0 1rem; overflow-y: auto; }
+  .carrito-item { display: grid; grid-template-columns: 4rem 1fr auto; gap: .75rem; align-items: center; padding: .7rem 0; border-top: 1px solid rgba(30, 58, 110, .15); }
+  .carrito-item img, .carrito-item .sin-foto { width: 4rem; height: 4rem; border-radius: .7rem; object-fit: cover; background: var(--azul); }
+  .carrito-item h3 { margin: 0; font-size: 1rem; }
+  .carrito-item p { margin: .1rem 0 0; font-size: .85rem; }
+  .carrito-item .subtotal { font-weight: 700; }
+  .cantidad { display: flex; align-items: center; gap: .35rem; margin-top: .4rem; }
+  .cantidad button, .quitar { width: 1.9rem; height: 1.9rem; border: 2px solid var(--tinta); border-radius: 50%; background: transparent; color: var(--tinta); font: 700 1rem var(--texto); line-height: 1; cursor: pointer; }
+  .cantidad span { min-width: 1.4rem; text-align: center; font-weight: 700; }
+  .quitar { align-self: start; border-color: transparent; font-size: 1.2rem; }
+  .carrito-vacio { padding: 1.5rem 1rem; text-align: center; }
+  .carrito-pie { display: grid; gap: .6rem; padding: .9rem 1rem 1rem; border-top: 2px solid var(--tinta); }
+  .carrito-total { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700; margin: 0; }
+  .carrito-nota { margin: 0; font-size: .85rem; }
+  .carrito-pie .consultar { margin: 0; align-self: stretch; text-align: center; border: 0; font-size: 1rem; cursor: pointer; }
+  .vaciar { justify-self: center; border: 0; background: none; color: var(--tinta); font: inherit; font-size: .85rem; text-decoration: underline; cursor: pointer; }
+  .aviso-dm { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  .carrito .aviso-carrito { white-space: pre-line; margin: 0; padding: .6rem .8rem; border-radius: .7rem; background: var(--tinta); color: var(--crema); font-size: .9rem; }
+
   /* Pie */
-  footer { background: var(--azul); text-align: center; padding: 2.5rem 1.25rem; }
+  footer { background: var(--azul); text-align: center; padding: 2.5rem 1.25rem 5.5rem; }
   footer p { margin: 0 0 .5rem; font-weight: 500; }
   footer a { color: var(--tinta); font-weight: 700; }
   footer .firma { line-height: 0; margin-top: 1rem; }
@@ -214,7 +249,10 @@
     .muestra::after { display: none; }
     .precio { font-size: 1rem; margin: .45rem 0 .6rem; }
     .consultar { align-self: stretch; text-align: center; font-size: .85rem; padding: .55rem .5rem; }
-    footer { padding: 2rem 1rem; }
+    .acciones-producto { align-items: stretch; }
+    .consultar-link { align-self: center; font-size: .78rem; }
+    .carrito-boton { right: .8rem; padding: .7rem 1rem; }
+    footer { padding: 2rem 1rem 5.5rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -323,6 +361,32 @@ if (!new URLSearchParams(location.search).has("editar")) document.getElementById
       <button id="encuadre-rotar" type="button" aria-label="Girar 90 grados" title="Girar 90°">↻</button>
       <button id="encuadre-cancelar" type="button">Cancelar</button>
       <button id="encuadre-guardar" type="button">Guardar encuadre</button>
+    </div>
+  </div>
+</dialog>
+
+<button class="carrito-boton" id="carrito-boton" type="button" aria-haspopup="dialog" aria-label="Ver carrito, 0 productos">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>
+  <span>Carrito</span>
+  <span class="contador" id="carrito-contador">0</span>
+</button>
+
+<dialog class="carrito" id="carrito" aria-labelledby="carrito-titulo">
+  <div class="carrito-contenido">
+    <div class="carrito-cabecera">
+      <h2 id="carrito-titulo">Tu pedido</h2>
+      <button class="visor-redondo" id="carrito-cerrar" type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ul class="carrito-lista" id="carrito-lista"></ul>
+    <p class="carrito-vacio" id="carrito-vacio">Todavía no agregaste nada. ¡Elegí tus favoritos! ♡</p>
+    <div class="carrito-pie" id="carrito-pie">
+      <p class="carrito-total"><span>Total</span><span id="carrito-total"></span></p>
+      <p class="carrito-nota">Sin pago online: te respondemos para confirmar disponibilidad, pago y entrega.</p>
+      <p class="aviso-carrito" id="carrito-aviso" role="status" hidden></p>
+      <a class="consultar" id="carrito-enviar-ig" href="#" target="_blank" rel="noopener">Enviar pedido por DM</a>
+      <button class="vaciar" id="carrito-vaciar" type="button">Vaciar carrito</button>
     </div>
   </div>
 </dialog>
@@ -1109,7 +1173,10 @@ function dibujar() {
         <p class="detalle">${escapar(!foto && p.variantes ? "Elegí un color para ver la foto." : p.detalle)}</p>
         ${selectores}
         <p class="precio">${pesos.format(p.precio)}</p>
-        <a class="consultar" href="${INSTAGRAM_DM}" target="_blank" rel="noopener" data-consultar>Consultar por DM</a>
+        <div class="acciones-producto">
+          <button class="consultar agregar" type="button" data-agregar>Agregar al carrito</button>
+          <a class="consultar-link" href="${INSTAGRAM_DM}" target="_blank" rel="noopener" data-consultar>Consultar por DM</a>
+        </div>
       </li>`;
   }).join("");
 
@@ -1281,6 +1348,146 @@ $grilla.addEventListener("click", evento => {
     temporizadorAvisoDm = setTimeout(() => { $avisoDm.hidden = true; }, 12000);
   });
 });
+
+// ============ Carrito ============
+// Se guarda en este navegador (localStorage). Al enviar, armamos el mensaje con todo el pedido,
+// lo copiamos al portapapeles y abrimos el DM de Instagram para que la persona lo pegue.
+const CLAVE_CARRITO = "pispa-carrito";
+const $carrito = document.getElementById("carrito");
+const $carritoBoton = document.getElementById("carrito-boton");
+const $carritoContador = document.getElementById("carrito-contador");
+const $carritoLista = document.getElementById("carrito-lista");
+const $carritoVacio = document.getElementById("carrito-vacio");
+const $carritoPie = document.getElementById("carrito-pie");
+const $carritoTotal = document.getElementById("carrito-total");
+const $carritoAviso = document.getElementById("carrito-aviso");
+const $carritoEnviar = document.getElementById("carrito-enviar-ig");
+$carritoEnviar.href = INSTAGRAM_DM;
+
+let carrito = [];
+try {
+  carrito = (JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [])
+    .filter(item => PRODUCTOS.some(p => p.nombre === item.nombre) && item.cantidad > 0);
+} catch { carrito = []; }
+
+function productoPorNombre(nombre) { return PRODUCTOS.find(p => p.nombre === nombre); }
+function opcionesTexto(item) {
+  return [item.color && `color ${item.color}`, item.metal && item.metal.toLowerCase()].filter(Boolean).join(", ");
+}
+function guardarCarrito() {
+  try { localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito)); } catch {}
+}
+function cantidadTotal() { return carrito.reduce((n, item) => n + item.cantidad, 0); }
+function montoTotal() { return carrito.reduce((n, item) => n + (productoPorNombre(item.nombre)?.precio || 0) * item.cantidad, 0); }
+
+function dibujarCarrito() {
+  const cantidad = cantidadTotal();
+  $carritoContador.textContent = cantidad;
+  $carritoBoton.setAttribute("aria-label", `Ver carrito, ${cantidad} ${cantidad === 1 ? "producto" : "productos"}`);
+  $carritoVacio.hidden = carrito.length > 0;
+  $carritoPie.hidden = carrito.length === 0;
+  $carritoTotal.textContent = pesos.format(montoTotal());
+  $carritoLista.innerHTML = carrito.map((item, i) => {
+    const p = productoPorNombre(item.nombre);
+    const opciones = opcionesTexto(item);
+    return `
+      <li class="carrito-item">
+        ${item.foto ? `<img src="${escapar(item.foto)}" alt="" loading="lazy">` : `<span class="sin-foto"></span>`}
+        <div>
+          <h3>${escapar(item.nombre)}</h3>
+          ${opciones ? `<p>${escapar(opciones.charAt(0).toUpperCase() + opciones.slice(1))}</p>` : ""}
+          <p class="subtotal">${pesos.format(p.precio * item.cantidad)}</p>
+          <div class="cantidad">
+            <button type="button" data-restar="${i}" aria-label="Uno menos de ${escapar(item.nombre)}">−</button>
+            <span aria-live="polite">${item.cantidad}</span>
+            <button type="button" data-sumar="${i}" aria-label="Uno más de ${escapar(item.nombre)}">+</button>
+          </div>
+        </div>
+        <button class="quitar" type="button" data-quitar="${i}" aria-label="Quitar ${escapar(item.nombre)} del carrito">×</button>
+      </li>`;
+  }).join("");
+}
+
+function mensajePedido() {
+  const lineas = carrito.map(item => {
+    const p = productoPorNombre(item.nombre);
+    const opciones = opcionesTexto(item);
+    return `• ${item.cantidad} x ${item.nombre}${opciones ? ` (${opciones})` : ""}: ${pesos.format(p.precio * item.cantidad)}`;
+  });
+  return `¡Hola Pispa! ♡ Quiero hacer este pedido:\n${lineas.join("\n")}\nTotal: ${pesos.format(montoTotal())}\n¿Está disponible?`;
+}
+
+function mostrarAvisoDm(texto) {
+  $avisoDm.textContent = texto;
+  $avisoDm.hidden = false;
+  clearTimeout(temporizadorAvisoDm);
+  temporizadorAvisoDm = setTimeout(() => { $avisoDm.hidden = true; }, 4000);
+}
+
+$grilla.addEventListener("click", evento => {
+  const boton = evento.target.closest("[data-agregar]");
+  if (!boton) return;
+  const card = boton.closest(".producto");
+  const p = PRODUCTOS[Number(card.dataset.producto)];
+  const color = card.querySelector('[data-color][aria-pressed="true"]')?.dataset.color || null;
+  const metal = card.querySelector('[data-metal][aria-pressed="true"]')?.dataset.metal || null;
+  if (p.variantes && ((p.tipoVariante !== "metal" && !color) || (p.tipoVariante !== "color" && !metal))) {
+    mostrarAvisoDm(p.tipoVariante === "metal" ? "Elegí el metal antes de agregarlo ♡" : "Elegí un color antes de agregarlo ♡");
+    card.querySelector(".variantes")?.scrollIntoView({ block: "center", behavior: "smooth" });
+    return;
+  }
+  const foto = card.querySelector(".foto img:not(.conjunto)")?.getAttribute("src") || p.foto || "";
+  const existente = carrito.find(item => item.nombre === p.nombre && item.color === color && item.metal === metal);
+  if (existente) existente.cantidad++;
+  else carrito.push({ nombre: p.nombre, color, metal, foto, cantidad: 1 });
+  guardarCarrito();
+  dibujarCarrito();
+  boton.textContent = "¡Agregado! ♡";
+  boton.classList.add("agregado");
+  setTimeout(() => { boton.textContent = "Agregar al carrito"; boton.classList.remove("agregado"); }, 1400);
+  $carritoBoton.classList.remove("salto");
+  void $carritoBoton.offsetWidth;
+  $carritoBoton.classList.add("salto");
+});
+
+$carritoLista.addEventListener("click", evento => {
+  const b = evento.target.closest("button");
+  if (!b) return;
+  if (b.dataset.sumar) carrito[Number(b.dataset.sumar)].cantidad++;
+  if (b.dataset.restar) {
+    const item = carrito[Number(b.dataset.restar)];
+    item.cantidad--;
+    if (item.cantidad < 1) carrito.splice(Number(b.dataset.restar), 1);
+  }
+  if (b.dataset.quitar) carrito.splice(Number(b.dataset.quitar), 1);
+  $carritoAviso.hidden = true;
+  guardarCarrito();
+  dibujarCarrito();
+});
+
+$carritoBoton.addEventListener("click", () => {
+  $carritoAviso.hidden = true;
+  dibujarCarrito();
+  $carrito.showModal();
+});
+document.getElementById("carrito-cerrar").addEventListener("click", () => $carrito.close());
+$carrito.addEventListener("click", evento => { if (evento.target === $carrito) $carrito.close(); });
+document.getElementById("carrito-vaciar").addEventListener("click", () => {
+  carrito = [];
+  guardarCarrito();
+  dibujarCarrito();
+});
+
+$carritoEnviar.addEventListener("click", () => {
+  const texto = mensajePedido();
+  copiarTexto(texto).then(() => {
+    $carritoAviso.textContent = `Copiamos tu pedido ♡ ${instruccionPegar()}`;
+  }).catch(() => {
+    $carritoAviso.textContent = `Copiá este mensaje y mandalo por DM:\n${texto}`;
+  }).finally(() => { $carritoAviso.hidden = false; });
+});
+
+dibujarCarrito();
 </script>
 </body>
 </html>
