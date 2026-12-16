@@ -80,7 +80,7 @@
 
   /* Productos */
   main { max-width: 1100px; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
-  .grilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.5rem; }
+  .grilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1.5rem; }
   .producto { position: relative; display: flex; flex-direction: column; }
   .foto { position: relative; z-index: 2; width: 100%; aspect-ratio: 1; background: var(--azul); border: 0; border-radius: 42% 58% 46% 54% / 52% 44% 56% 48%; display: grid; place-items: center; overflow: hidden; transition: border-radius .4s; }
   button.foto { padding: 0; cursor: zoom-in; }
@@ -146,6 +146,23 @@
   .visor-miniaturas button[aria-current="true"] { border-color: var(--tinta); opacity: 1; }
   .visor-miniaturas img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .visor-aviso { margin: 0; font-size: .85rem; text-align: center; opacity: .75; }
+  .visor-acciones-producto { display: flex; justify-content: center; align-items: center; gap: .75rem; flex-wrap: wrap; }
+  .visor-acciones-producto .agregar { margin: 0; align-self: auto; }
+  .cantidad-dialog { width: min(90vw, 360px); max-width: none; padding: 1.25rem; border: 0; border-radius: 1.1rem; background: var(--crema); color: var(--tinta); box-shadow: 0 12px 40px rgba(15, 29, 52, .35); }
+  .cantidad-dialog::backdrop { background: rgba(15, 29, 52, .68); }
+  .cantidad-dialog-contenido { display: grid; justify-items: center; gap: .9rem; }
+  .cantidad-dialog h2 { margin: 0; text-align: center; font: 400 1.35rem/1.1 var(--display); }
+  .cantidad-dialog-producto { margin: 0; text-align: center; font-weight: 500; }
+  .selector-cantidad { display: flex; align-items: center; gap: .8rem; }
+  .selector-cantidad button { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border: 2px solid var(--tinta); border-radius: 50%; background: transparent; color: var(--tinta); font: 500 1.5rem/1 var(--texto); cursor: pointer; }
+  .selector-cantidad button:disabled { opacity: .45; cursor: not-allowed; }
+  .selector-cantidad output { min-width: 1.5rem; text-align: center; font-size: 1.2rem; font-weight: 700; }
+  .cantidad-dialog-acciones { display: flex; justify-content: center; gap: .6rem; width: 100%; }
+  .cantidad-dialog-acciones button { border: 2px solid var(--tinta); border-radius: 999px; padding: .55rem 1rem; background: transparent; color: var(--tinta); font: inherit; font-weight: 700; cursor: pointer; }
+  .cantidad-dialog-acciones .cantidad-confirmar { border-color: var(--naranja); background: var(--naranja); color: #fff; }
+  #variante-opciones { width: 100%; }
+  #variante-opciones .variantes { justify-items: center; margin-top: 0; }
+  #variante-opciones .variante-campo { width: 100%; }
   .visor-control { min-width: 2.5rem; border: 2px solid var(--tinta); border-radius: 999px; padding: .3rem .7rem; background: var(--tinta); color: var(--azul); font: inherit; cursor: pointer; }
   .visor-control:disabled { opacity: .45; cursor: not-allowed; }
   .visor-lupa { display: none; position: absolute; z-index: 1; width: 180px; height: 180px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 2px 12px rgba(0, 0, 0, .45); background-repeat: no-repeat; pointer-events: none; }
@@ -169,11 +186,45 @@
   .precio { position: relative; z-index: 4; font-weight: 700; font-size: 1.15rem; margin: .5rem 0 .9rem; }
   .consultar { position: relative; z-index: 4; margin-top: auto; align-self: flex-start; font: inherit; font-weight: 700; text-decoration: none; background: var(--naranja); color: #fff; border-radius: 999px; padding: .6rem 1.3rem; transition: background .15s; }
   .consultar:hover { background: #A94211; }
-  .aviso-dm { position: fixed; z-index: 50; left: 50%; bottom: 1.25rem; transform: translateX(-50%); max-width: min(92vw, 420px); background: var(--tinta); color: var(--crema); border-radius: .8rem; padding: .75rem 1rem; font-weight: 500; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+  .aviso-flotante { position: fixed; z-index: 50; left: 50%; bottom: 1.25rem; transform: translateX(-50%); max-width: min(92vw, 420px); background: var(--tinta); color: var(--crema); border-radius: .8rem; padding: .75rem 1rem; font-weight: 500; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
   .vacio { position: relative; z-index: 4; text-align: center; padding: 3rem 0; font-weight: 500; }
 
+  /* Carrito */
+  .acciones-producto { position: relative; z-index: 4; margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; }
+  .acciones-producto .consultar { margin-top: 0; }
+  .agregar { font: inherit; font-weight: 700; border: 0; cursor: pointer; }
+  .agregar.agregado { background: var(--tinta); }
+  .carrito-boton { position: fixed; z-index: 40; right: 1.1rem; bottom: calc(1.1rem + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: .5rem; border: 0; border-radius: 999px; padding: .75rem 1.15rem; background: var(--tinta); color: var(--crema); font: 700 1rem var(--texto); box-shadow: 0 4px 16px rgba(0,0,0,.28); cursor: pointer; }
+  .carrito-boton svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .carrito-boton .contador { min-width: 1.5rem; height: 1.5rem; border-radius: 999px; padding: 0 .35rem; background: var(--naranja); color: #fff; font-size: .85rem; line-height: 1.5rem; text-align: center; }
+  .carrito-boton.salto { animation: salto .35s ease; }
+  @keyframes salto { 50% { transform: scale(1.12); } }
+  .carrito { width: min(94vw, 480px); max-height: 90vh; padding: 0; border: 0; border-radius: 1rem; background: var(--crema); color: var(--tinta); }
+  .carrito::backdrop { background: rgba(15, 29, 52, .7); }
+  .carrito-contenido { display: flex; flex-direction: column; max-height: 90vh; }
+  .carrito-cabecera { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: 1rem 1rem .6rem; }
+  .carrito-cabecera h2 { margin: 0; font: 400 1.6rem var(--display); }
+  .carrito-lista { list-style: none; margin: 0; padding: 0 1rem; overflow-y: auto; }
+  .carrito-item { display: grid; grid-template-columns: 4rem 1fr auto; gap: .75rem; align-items: center; padding: .7rem 0; border-top: 1px solid rgba(30, 58, 110, .15); }
+  .carrito-item img, .carrito-item .sin-foto { width: 4rem; height: 4rem; border-radius: .7rem; object-fit: cover; background: var(--azul); }
+  .carrito-item h3 { margin: 0; font-size: 1rem; }
+  .carrito-item p { margin: .1rem 0 0; font-size: .85rem; }
+  .carrito-item .subtotal { font-weight: 700; }
+  .cantidad { display: flex; align-items: center; gap: .35rem; margin-top: .4rem; }
+  .cantidad button, .quitar { width: 1.9rem; height: 1.9rem; border: 2px solid var(--tinta); border-radius: 50%; background: transparent; color: var(--tinta); font: 700 1rem var(--texto); line-height: 1; cursor: pointer; }
+  .cantidad span { min-width: 1.4rem; text-align: center; font-weight: 700; }
+  .quitar { align-self: start; border-color: transparent; font-size: 1.2rem; }
+  .carrito-vacio { padding: 1.5rem 1rem; text-align: center; }
+  .carrito-pie { display: grid; gap: .6rem; padding: .9rem 1rem 1rem; border-top: 2px solid var(--tinta); }
+  .carrito-total { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700; margin: 0; }
+  .carrito-nota { margin: 0; font-size: .85rem; }
+  .carrito-pie .consultar { margin: 0; align-self: stretch; text-align: center; border: 0; font-size: 1rem; cursor: pointer; }
+  .vaciar { justify-self: center; border: 0; background: none; color: var(--tinta); font: inherit; font-size: .85rem; text-decoration: underline; cursor: pointer; }
+  .aviso-flotante { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  .carrito .aviso-carrito { white-space: pre-line; margin: 0; padding: .6rem .8rem; border-radius: .7rem; background: var(--tinta); color: var(--crema); font-size: .9rem; }
+
   /* Pie */
-  footer { background: var(--azul); text-align: center; padding: 2.5rem 1.25rem; }
+  footer { background: var(--azul); text-align: center; padding: 2.5rem 1.25rem 5.5rem; }
   footer p { margin: 0 0 .5rem; font-weight: 500; }
   footer a { color: var(--tinta); font-weight: 700; }
   footer .firma { line-height: 0; margin-top: 1rem; }
@@ -214,7 +265,10 @@
     .muestra::after { display: none; }
     .precio { font-size: 1rem; margin: .45rem 0 .6rem; }
     .consultar { align-self: stretch; text-align: center; font-size: .85rem; padding: .55rem .5rem; }
-    footer { padding: 2rem 1rem; }
+    .acciones-producto { align-items: stretch; }
+    .visor-acciones-producto { gap: .5rem; }
+    .carrito-boton { right: .8rem; padding: .7rem 1rem; }
+    footer { padding: 2rem 1rem 5.5rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -301,6 +355,37 @@ if (!new URLSearchParams(location.search).has("editar")) document.getElementById
     <div class="visor-puntos" id="visor-puntos" aria-hidden="true"></div>
     <div class="visor-miniaturas" id="visor-miniaturas" aria-label="Elegir foto"></div>
     <p class="visor-aviso" id="visor-aviso">Mové el cursor sobre la imagen para ver detalles.</p>
+    <div class="visor-acciones-producto">
+      <button class="consultar agregar" id="visor-agregar" type="button">Agregar al carrito</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="cantidad-dialog" id="variante-dialog" aria-labelledby="variante-titulo">
+  <div class="cantidad-dialog-contenido">
+    <h2 id="variante-titulo">Elegí una opción</h2>
+    <p class="cantidad-dialog-producto" id="variante-producto"></p>
+    <div id="variante-opciones"></div>
+    <div class="cantidad-dialog-acciones">
+      <button id="variante-cancelar" type="button">Cancelar</button>
+      <button class="cantidad-confirmar" id="variante-continuar" type="button" disabled>Continuar</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="cantidad-dialog" id="cantidad-dialog" aria-labelledby="cantidad-titulo">
+  <div class="cantidad-dialog-contenido">
+    <h2 id="cantidad-titulo">¿Cuántas unidades?</h2>
+    <p class="cantidad-dialog-producto" id="cantidad-producto"></p>
+    <div class="selector-cantidad" aria-label="Elegir cantidad">
+      <button id="cantidad-menos" type="button" aria-label="Restar una unidad">−</button>
+      <output id="cantidad-valor" aria-live="polite">1</output>
+      <button id="cantidad-mas" type="button" aria-label="Sumar una unidad">+</button>
+    </div>
+    <div class="cantidad-dialog-acciones">
+      <button id="cantidad-cancelar" type="button">Cancelar</button>
+      <button class="cantidad-confirmar" id="cantidad-confirmar" type="button">Agregar</button>
+    </div>
   </div>
 </dialog>
 
@@ -323,6 +408,32 @@ if (!new URLSearchParams(location.search).has("editar")) document.getElementById
       <button id="encuadre-rotar" type="button" aria-label="Girar 90 grados" title="Girar 90°">↻</button>
       <button id="encuadre-cancelar" type="button">Cancelar</button>
       <button id="encuadre-guardar" type="button">Guardar encuadre</button>
+    </div>
+  </div>
+</dialog>
+
+<button class="carrito-boton" id="carrito-boton" type="button" aria-haspopup="dialog" aria-label="Ver carrito, 0 productos">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>
+  <span>Carrito</span>
+  <span class="contador" id="carrito-contador">0</span>
+</button>
+
+<dialog class="carrito" id="carrito" aria-labelledby="carrito-titulo">
+  <div class="carrito-contenido">
+    <div class="carrito-cabecera">
+      <h2 id="carrito-titulo">Tu pedido</h2>
+      <button class="visor-redondo" id="carrito-cerrar" type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ul class="carrito-lista" id="carrito-lista"></ul>
+    <p class="carrito-vacio" id="carrito-vacio">Todavía no agregaste nada. ¡Elegí tus favoritos! ♡</p>
+    <div class="carrito-pie" id="carrito-pie">
+      <p class="carrito-total"><span>Total</span><span id="carrito-total"></span></p>
+      <p class="carrito-nota">Sin pago online: te respondemos para confirmar disponibilidad, pago y entrega.</p>
+      <p class="aviso-carrito" id="carrito-aviso" role="status" hidden></p>
+      <a class="consultar" id="carrito-enviar-ig" href="#" target="_blank" rel="noopener">Enviar pedido por DM</a>
+      <button class="vaciar" id="carrito-vaciar" type="button">Vaciar carrito</button>
     </div>
   </div>
 </dialog>
@@ -377,10 +488,12 @@ const PRODUCTOS = [
     detalle: "Acero quirúrgico",
     precio: 7000,
     tipoVariante: "metal",
+    foto: "ear-cuff-4-corazones.jpeg",
+    seleccionInicial: false,
     fotosExtra: ["ear-cuff-4-corazones-vista-2.jpeg"],
     variantes: [
-      { metal: "Dorado", foto: "ear-cuff-4-corazones.jpeg" },
-      { metal: "Plateado", foto: "ear-cuff-4-corazones.jpeg" },
+      { metal: "Dorado", foto: "ear-cuff-4-corazones-dorado.jpeg" },
+      { metal: "Plateado", foto: "ear-cuff-4-corazones-plateado.jpeg" },
     ],
   },
   {
@@ -616,8 +729,21 @@ const $visorDetalle = document.getElementById("visor-detalle");
 const $visorPuntos = document.getElementById("visor-puntos");
 const $visorMiniaturas = document.getElementById("visor-miniaturas");
 const $visorAviso = document.getElementById("visor-aviso");
+const $visorAgregar = document.getElementById("visor-agregar");
 const $visorAnterior = document.getElementById("visor-anterior");
 const $visorSiguiente = document.getElementById("visor-siguiente");
+const $varianteDialog = document.getElementById("variante-dialog");
+const $varianteTitulo = document.getElementById("variante-titulo");
+const $varianteProducto = document.getElementById("variante-producto");
+const $varianteOpciones = document.getElementById("variante-opciones");
+const $varianteContinuar = document.getElementById("variante-continuar");
+const $cantidadDialog = document.getElementById("cantidad-dialog");
+const $cantidadProducto = document.getElementById("cantidad-producto");
+const $cantidadValor = document.getElementById("cantidad-valor");
+const $cantidadMenos = document.getElementById("cantidad-menos");
+const $cantidadMas = document.getElementById("cantidad-mas");
+const $cantidadCancelar = document.getElementById("cantidad-cancelar");
+const $cantidadConfirmar = document.getElementById("cantidad-confirmar");
 const $encuadreModo = document.getElementById("encuadre-modo");
 const $encuadreAyuda = document.getElementById("encuadre-ayuda");
 const $encuadreEstado = document.getElementById("encuadre-estado");
@@ -682,6 +808,7 @@ const ENCUADRES_INICIALES = {
 };
 let fotosVisor = [];
 let indiceFotoVisor = 0;
+let tarjetaVisor = null;
 let zoomActual = 1;
 const limpiar = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 let encuadres = { ...ENCUADRES_INICIALES };
@@ -978,7 +1105,8 @@ $visorAviso.textContent = esTactil
   ? "Tocá la lupa o hacé doble toque en la foto para acercar."
   : "Mové el cursor sobre la foto para ver detalles. Doble clic o la lupa para acercar.";
 
-function abrirVisor(imagen, fotos = [imagen.currentSrc || imagen.src], alt = imagen.alt, detalle = "") {
+function abrirVisor(imagen, fotos = [imagen.currentSrc || imagen.src], alt = imagen.alt, detalle = "", card = null) {
+  tarjetaVisor = card;
   fotosVisor = fotos;
   const actual = imagen.currentSrc || imagen.src;
   indiceFotoVisor = Math.max(0, fotosVisor.indexOf(actual));
@@ -1057,6 +1185,7 @@ $visorViewport.addEventListener("pointerleave", ocultarLupa);
 $visor.addEventListener("close", () => {
   ocultarLupa();
   document.documentElement.classList.remove("visor-abierto");
+  tarjetaVisor = null;
 });
 window.addEventListener("resize", ajustarTamanoImagen);
 $visorViewport.addEventListener("wheel", event => {
@@ -1079,9 +1208,9 @@ function dibujar() {
     const foto = p.foto || variante?.foto;
     const soloMetal = p.tipoVariante === "metal";
     const soloColor = p.tipoVariante === "color";
-    const altFoto = variante ? soloMetal ? `${p.nombre}, acabado ${variante.metal.toLowerCase()}` : soloColor ? `${p.nombre}, color ${variante.color}` : `${p.nombre} ${variante.color}, aro ${variante.metal.toLowerCase()}` : p.variantes ? `${p.nombre} en todos los colores` : p.nombre;
+    const altFoto = variante ? soloMetal ? `${p.nombre}, acabado ${variante.metal.toLowerCase()}` : soloColor ? `${p.nombre}, color ${variante.color}` : `${p.nombre} ${variante.color}, aro ${variante.metal.toLowerCase()}` : soloMetal ? `${p.nombre}, vista conjunta de los acabados` : p.variantes ? `${p.nombre} en todos los colores` : p.nombre;
     const colores = p.variantes && !soloMetal ? [...new Set(p.variantes.map(v => v.color))] : [];
-    const metales = variante && !soloColor ? [...new Set(p.variantes.filter(v => soloMetal || v.color === variante.color).map(v => v.metal))] : [];
+    const metales = p.variantes && !soloColor ? [...new Set(p.variantes.filter(v => soloMetal || (variante && v.color === variante.color)).map(v => v.metal))] : [];
     const selectores = p.variantes ? `
       <div class="variantes ${soloMetal || soloColor ? "variantes-metal" : ""}">
         ${soloMetal ? "" : `<div class="variante-campo">
@@ -1098,7 +1227,7 @@ function dibujar() {
         ${soloColor ? "" : `<div class="variante-campo">
           <span>${soloMetal ? "Metal" : "Metal del aro"}</span>
           <div class="muestras" role="group" aria-label="${soloMetal ? "Metal" : "Metal del aro"}" data-metales>
-            ${[...new Set(p.variantes.map(v => v.metal))].map(metal => `<button class="muestra muestra-metal" type="button" data-metal="${metal}" data-tooltip="${metal}" aria-label="Metal ${metal.toLowerCase()}" aria-pressed="${metal === variante?.metal}" ${variante && metales.includes(metal) ? "" : "disabled"} style="background-color:${MUESTRAS[metal]}"></button>`).join("")}
+            ${[...new Set(p.variantes.map(v => v.metal))].map(metal => `<button class="muestra muestra-metal" type="button" data-metal="${metal}" data-tooltip="${metal}" aria-label="Metal ${metal.toLowerCase()}" aria-pressed="${metal === variante?.metal}" ${soloMetal || (variante && metales.includes(metal)) ? "" : "disabled"} style="background-color:${MUESTRAS[metal]}"></button>`).join("")}
           </div>
         </div>`}
       </div>` : "";
@@ -1109,7 +1238,9 @@ function dibujar() {
         <p class="detalle">${escapar(!foto && p.variantes ? "Elegí un color para ver la foto." : p.detalle)}</p>
         ${selectores}
         <p class="precio">${pesos.format(p.precio)}</p>
-        <a class="consultar" href="${INSTAGRAM_DM}" target="_blank" rel="noopener" data-consultar>Consultar por DM</a>
+        <div class="acciones-producto">
+          <button class="consultar agregar" type="button" data-agregar>Agregar al carrito</button>
+        </div>
       </li>`;
   }).join("");
 
@@ -1189,7 +1320,8 @@ function dibujar() {
   });
   $grilla.querySelectorAll(".foto[data-ampliar]").forEach(boton => {
     boton.addEventListener("click", () => {
-      const p = PRODUCTOS[Number(boton.closest(".producto").dataset.producto)];
+      const card = boton.closest(".producto");
+      const p = PRODUCTOS[Number(card.dataset.producto)];
       const imagen = boton.querySelector("img");
       if (modoEncuadre) {
         if (imagen) abrirEditorEncuadre(imagen, p.nombre, fotosParaEncuadre(p, imagen));
@@ -1201,7 +1333,7 @@ function dibujar() {
         ...(p.fotosExtra || []),
         FOTO_FINAL_PRODUCTOS,
       ].map(foto => new URL(foto, imagen.baseURI).href);
-      abrirVisor(imagen, [...new Set(fotos)], p.nombre, p.detalle || "");
+      abrirVisor(imagen, [...new Set(fotos)], p.nombre, p.detalle || "", card);
     });
   });
 }
@@ -1225,24 +1357,13 @@ document.getElementById("ig").href = INSTAGRAM;
 $buscar.addEventListener("input", dibujar);
 dibujar();
 
-// Mensaje prearmado para "Consultar por DM".
-// Instagram no permite precargar texto en el chat, así que lo copiamos al portapapeles
-// y avisamos a la persona para que lo pegue.
-const $avisoDm = document.createElement("p");
-$avisoDm.className = "aviso-dm";
-$avisoDm.setAttribute("role", "status");
-$avisoDm.hidden = true;
-document.body.append($avisoDm);
-let temporizadorAvisoDm;
-
-function mensajeConsulta(card) {
-  const p = PRODUCTOS[Number(card.dataset.producto)];
-  const color = card.querySelector('[data-color][aria-pressed="true"]')?.dataset.color;
-  const metal = card.querySelector('[data-metal][aria-pressed="true"]')?.dataset.metal;
-  const opciones = [color && `color ${color}`, metal && metal.toLowerCase()].filter(Boolean).join(", ");
-  const foto = card.querySelector(".foto img")?.src;
-  return `¡Hola Pispa! ♡ Quiero consultar por: ${p.nombre}${opciones ? ` (${opciones})` : ""}, ${pesos.format(p.precio)}. ¿Está disponible?${foto ? `\nFoto: ${encodeURI(decodeURI(foto))}` : ""}`;
-}
+// Instagram no permite precargar el texto del pedido en el chat, así que se copia al portapapeles.
+const $avisoFlotante = document.createElement("p");
+$avisoFlotante.className = "aviso-flotante";
+$avisoFlotante.setAttribute("role", "status");
+$avisoFlotante.hidden = true;
+document.body.append($avisoFlotante);
+let temporizadorAviso;
 
 function instruccionPegar() {
   const ua = navigator.userAgent;
@@ -1267,20 +1388,320 @@ function copiarTexto(texto) {
   return ok ? Promise.resolve() : Promise.reject();
 }
 
-$grilla.addEventListener("click", evento => {
-  const boton = evento.target.closest("[data-consultar]");
-  if (!boton) return;
-  const texto = mensajeConsulta(boton.closest(".producto"));
-  copiarTexto(texto).then(() => {
-    $avisoDm.textContent = `Copiamos tu mensaje ♡ ${instruccionPegar()}`;
-  }).catch(() => {
-    $avisoDm.textContent = `Escribinos: "${texto}"`;
-  }).finally(() => {
-    $avisoDm.hidden = false;
-    clearTimeout(temporizadorAvisoDm);
-    temporizadorAvisoDm = setTimeout(() => { $avisoDm.hidden = true; }, 12000);
+// ============ Carrito ============
+// Se guarda en este navegador (localStorage). Al enviar, armamos el mensaje con todo el pedido,
+// lo copiamos al portapapeles y abrimos el DM de Instagram para que la persona lo pegue.
+const CLAVE_CARRITO = "pispa-carrito";
+const $carrito = document.getElementById("carrito");
+const $carritoBoton = document.getElementById("carrito-boton");
+const $carritoContador = document.getElementById("carrito-contador");
+const $carritoLista = document.getElementById("carrito-lista");
+const $carritoVacio = document.getElementById("carrito-vacio");
+const $carritoPie = document.getElementById("carrito-pie");
+const $carritoTotal = document.getElementById("carrito-total");
+const $carritoAviso = document.getElementById("carrito-aviso");
+const $carritoEnviar = document.getElementById("carrito-enviar-ig");
+$carritoEnviar.href = INSTAGRAM_DM;
+
+let carrito = [];
+try {
+  carrito = (JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [])
+    .filter(item => PRODUCTOS.some(p => p.nombre === item.nombre) && item.cantidad > 0);
+} catch { carrito = []; }
+
+function productoPorNombre(nombre) { return PRODUCTOS.find(p => p.nombre === nombre); }
+function opcionesTexto(item) {
+  return [item.color && `color ${item.color}`, item.metal && item.metal.toLowerCase()].filter(Boolean).join(", ");
+}
+function guardarCarrito() {
+  try { localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito)); } catch {}
+}
+function cantidadTotal() { return carrito.reduce((n, item) => n + item.cantidad, 0); }
+function montoTotal() { return carrito.reduce((n, item) => n + (productoPorNombre(item.nombre)?.precio || 0) * item.cantidad, 0); }
+
+function dibujarCarrito() {
+  const cantidad = cantidadTotal();
+  $carritoContador.textContent = cantidad;
+  $carritoBoton.setAttribute("aria-label", `Ver carrito, ${cantidad} ${cantidad === 1 ? "producto" : "productos"}`);
+  $carritoVacio.hidden = carrito.length > 0;
+  $carritoPie.hidden = carrito.length === 0;
+  $carritoTotal.textContent = pesos.format(montoTotal());
+  $carritoLista.innerHTML = carrito.map((item, i) => {
+    const p = productoPorNombre(item.nombre);
+    const opciones = opcionesTexto(item);
+    return `
+      <li class="carrito-item">
+        ${item.foto ? `<img src="${escapar(item.foto)}" alt="" loading="lazy">` : `<span class="sin-foto"></span>`}
+        <div>
+          <h3>${escapar(item.nombre)}</h3>
+          ${opciones ? `<p>${escapar(opciones.charAt(0).toUpperCase() + opciones.slice(1))}</p>` : ""}
+          <p class="subtotal">${pesos.format(p.precio * item.cantidad)}</p>
+          <div class="cantidad">
+            <button type="button" data-restar="${i}" aria-label="Uno menos de ${escapar(item.nombre)}">−</button>
+            <span aria-live="polite">${item.cantidad}</span>
+            <button type="button" data-sumar="${i}" aria-label="Uno más de ${escapar(item.nombre)}">+</button>
+          </div>
+        </div>
+        <button class="quitar" type="button" data-quitar="${i}" aria-label="Quitar ${escapar(item.nombre)} del carrito">×</button>
+      </li>`;
+  }).join("");
+}
+
+function mensajePedido() {
+  const lineas = carrito.map(item => {
+    const p = productoPorNombre(item.nombre);
+    const opciones = opcionesTexto(item);
+    return `• ${item.cantidad} x ${item.nombre}${opciones ? ` (${opciones})` : ""}: ${pesos.format(p.precio * item.cantidad)}`;
   });
+  return `¡Hola Pispa! ♡ Quiero hacer este pedido:\n${lineas.join("\n")}\nTotal: ${pesos.format(montoTotal())}\n¿Está disponible?`;
+}
+
+function mostrarAviso(texto) {
+  $avisoFlotante.textContent = texto;
+  $avisoFlotante.hidden = false;
+  clearTimeout(temporizadorAviso);
+  temporizadorAviso = setTimeout(() => { $avisoFlotante.hidden = true; }, 4000);
+}
+
+let cantidadElegida = 1;
+let agregarPendiente = null;
+let seleccionVariantePendiente = null;
+
+function seleccionActual(card) {
+  const p = PRODUCTOS[Number(card.dataset.producto)];
+  const color = card.querySelector('[data-color][aria-pressed="true"]')?.dataset.color || null;
+  const metal = card.querySelector('[data-metal][aria-pressed="true"]')?.dataset.metal || null;
+  const incompleta = p.variantes && ((p.tipoVariante !== "metal" && !color) || (p.tipoVariante !== "color" && !metal));
+  return { p, color, metal, incompleta };
+}
+
+function seleccionDeVariante(variante) {
+  return {
+    color: variante.color || null,
+    metal: variante.metal || null,
+    foto: variante.foto,
+    variante,
+  };
+}
+
+function varianteDeFoto(p, foto) {
+  const variantes = p.variantes.filter(variante =>
+    [variante.foto, ...(variante.fotosExtra || [])]
+      .some(src => new URL(src, document.baseURI).href === foto));
+  const unicas = new Map(variantes.map(variante => [
+    `${variante.color || ""}\u0000${variante.metal || ""}`,
+    variante,
+  ]));
+  return unicas.size === 1 ? unicas.values().next().value : null;
+}
+
+function abrirSelectorVariante(card, boton) {
+  const { p } = seleccionActual(card);
+  const controles = card.querySelector(".variantes")?.cloneNode(true);
+  if (!controles) {
+    mostrarAviso("No se pudieron cargar las opciones de este producto.");
+    return;
+  }
+
+  const pendiente = { card, boton, p, color: null, metal: null, variante: null };
+  seleccionVariantePendiente = pendiente;
+  $varianteTitulo.textContent = p.tipoVariante === "metal"
+    ? "Elegí el metal"
+    : p.tipoVariante === "color" ? "Elegí el color" : "Elegí color y metal";
+  $varianteProducto.textContent = p.nombre;
+  $varianteContinuar.disabled = true;
+  $varianteOpciones.replaceChildren(controles);
+
+  const colores = [...controles.querySelectorAll("[data-color]")];
+  const metales = [...controles.querySelectorAll("[data-metal]")];
+  colores.forEach(b => b.setAttribute("aria-pressed", "false"));
+  metales.forEach(b => {
+    b.setAttribute("aria-pressed", "false");
+    b.disabled = p.tipoVariante !== "metal";
+  });
+
+  function actualizarSeleccion() {
+    const compatibles = p.tipoVariante === "metal" || !pendiente.color
+      ? p.variantes
+      : p.variantes.filter(v => v.color === pendiente.color);
+    const metalesDisponibles = [...new Set(compatibles.map(v => v.metal).filter(Boolean))];
+    if (p.tipoVariante !== "color" && pendiente.color && !pendiente.metal && metalesDisponibles.length === 1) {
+      pendiente.metal = metalesDisponibles[0];
+    }
+
+    colores.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.color === pendiente.color)));
+    metales.forEach(b => {
+      const disponible = p.tipoVariante === "metal" || (pendiente.color && metalesDisponibles.includes(b.dataset.metal));
+      b.disabled = !disponible;
+      b.setAttribute("aria-pressed", String(b.dataset.metal === pendiente.metal));
+    });
+
+    pendiente.variante = p.tipoVariante === "metal"
+      ? p.variantes.find(v => v.metal === pendiente.metal)
+      : p.tipoVariante === "color"
+        ? p.variantes.find(v => v.color === pendiente.color)
+        : p.variantes.find(v => v.color === pendiente.color && v.metal === pendiente.metal);
+    $varianteContinuar.disabled = !pendiente.variante;
+  }
+
+  colores.forEach(b => b.addEventListener("click", () => {
+    pendiente.color = b.dataset.color;
+    pendiente.metal = null;
+    actualizarSeleccion();
+  }));
+  metales.forEach(b => b.addEventListener("click", () => {
+    if (b.disabled) return;
+    pendiente.metal = b.dataset.metal;
+    actualizarSeleccion();
+  }));
+
+  $varianteDialog.showModal();
+}
+
+function mostrarErrorVariante(card, p) {
+  if ($visor.open) $visor.close();
+  mostrarAviso(p.tipoVariante === "metal" ? "Elegí el metal antes de agregarlo ♡" : "Elegí un color antes de agregarlo ♡");
+  card.querySelector(".variantes")?.scrollIntoView({ block: "center", behavior: "smooth" });
+}
+
+function actualizarCantidadElegida() {
+  $cantidadValor.textContent = cantidadElegida;
+  $cantidadMenos.disabled = cantidadElegida <= 1;
+  $cantidadMas.disabled = cantidadElegida >= Number.MAX_SAFE_INTEGER;
+}
+
+function abrirSelectorCantidad(card, boton, seleccion = null) {
+  const actual = seleccionActual(card);
+  const { p } = actual;
+  if (!seleccion && actual.incompleta) {
+    mostrarErrorVariante(card, p);
+    return;
+  }
+  agregarPendiente = { card, boton, seleccion };
+  cantidadElegida = 1;
+  $cantidadProducto.textContent = [p.nombre, seleccion?.color, seleccion?.metal?.toLowerCase()].filter(Boolean).join(" · ");
+  actualizarCantidadElegida();
+  $cantidadDialog.showModal();
+}
+
+function agregarProducto(card, cantidad, boton, seleccion = null) {
+  const actual = seleccionActual(card);
+  const { p } = actual;
+  if (!seleccion && actual.incompleta) {
+    mostrarErrorVariante(card, p);
+    return;
+  }
+  const color = seleccion ? seleccion.color : actual.color;
+  const metal = seleccion ? seleccion.metal : actual.metal;
+  const foto = seleccion?.foto || card.querySelector(".foto img:not(.conjunto)")?.getAttribute("src") || p.foto || "";
+  const existente = carrito.find(item => item.nombre === p.nombre && item.color === color && item.metal === metal);
+  if (existente && !Number.isSafeInteger(existente.cantidad + cantidad)) {
+    mostrarAviso("La cantidad ingresada es demasiado grande.");
+    return;
+  }
+  if (existente) existente.cantidad += cantidad;
+  else carrito.push({ nombre: p.nombre, color, metal, foto, cantidad });
+  guardarCarrito();
+  dibujarCarrito();
+  boton.textContent = "¡Agregado! ♡";
+  boton.classList.add("agregado");
+  setTimeout(() => { boton.textContent = "Agregar al carrito"; boton.classList.remove("agregado"); }, 1400);
+  $carritoBoton.classList.remove("salto");
+  void $carritoBoton.offsetWidth;
+  $carritoBoton.classList.add("salto");
+}
+
+$cantidadMenos.addEventListener("click", () => {
+  if (cantidadElegida > 1) cantidadElegida--;
+  actualizarCantidadElegida();
 });
+$cantidadMas.addEventListener("click", () => {
+  if (cantidadElegida < Number.MAX_SAFE_INTEGER) cantidadElegida++;
+  actualizarCantidadElegida();
+});
+$cantidadCancelar.addEventListener("click", () => {
+  agregarPendiente = null;
+  $cantidadDialog.close();
+});
+$cantidadConfirmar.addEventListener("click", () => {
+  const pendiente = agregarPendiente;
+  agregarPendiente = null;
+  $cantidadDialog.close();
+  if (pendiente) agregarProducto(pendiente.card, cantidadElegida, pendiente.boton, pendiente.seleccion);
+});
+$cantidadDialog.addEventListener("click", event => {
+  if (event.target === $cantidadDialog) $cantidadDialog.close();
+});
+$cantidadDialog.addEventListener("close", () => { agregarPendiente = null; });
+$varianteDialog.addEventListener("close", () => { seleccionVariantePendiente = null; });
+$varianteDialog.addEventListener("click", event => {
+  if (event.target === $varianteDialog) $varianteDialog.close();
+});
+document.getElementById("variante-cancelar").addEventListener("click", () => $varianteDialog.close());
+document.getElementById("variante-continuar").addEventListener("click", () => {
+  const pendiente = seleccionVariantePendiente;
+  if (!pendiente?.variante) return;
+  const seleccion = seleccionDeVariante(pendiente.variante);
+  seleccionVariantePendiente = null;
+  $varianteDialog.close();
+  abrirSelectorCantidad(pendiente.card, pendiente.boton, seleccion);
+});
+
+$grilla.addEventListener("click", evento => {
+  const boton = evento.target.closest("[data-agregar]");
+  if (!boton) return;
+  abrirSelectorCantidad(boton.closest(".producto"), boton);
+});
+$visorAgregar.addEventListener("click", () => {
+  if (!tarjetaVisor) return;
+  const { p } = seleccionActual(tarjetaVisor);
+  if (!p.variantes) {
+    abrirSelectorCantidad(tarjetaVisor, $visorAgregar);
+    return;
+  }
+  const variante = varianteDeFoto(p, fotosVisor[indiceFotoVisor]);
+  if (variante) abrirSelectorCantidad(tarjetaVisor, $visorAgregar, seleccionDeVariante(variante));
+  else abrirSelectorVariante(tarjetaVisor, $visorAgregar);
+});
+
+$carritoLista.addEventListener("click", evento => {
+  const b = evento.target.closest("button");
+  if (!b) return;
+  if (b.dataset.sumar) carrito[Number(b.dataset.sumar)].cantidad++;
+  if (b.dataset.restar) {
+    const item = carrito[Number(b.dataset.restar)];
+    item.cantidad--;
+    if (item.cantidad < 1) carrito.splice(Number(b.dataset.restar), 1);
+  }
+  if (b.dataset.quitar) carrito.splice(Number(b.dataset.quitar), 1);
+  $carritoAviso.hidden = true;
+  guardarCarrito();
+  dibujarCarrito();
+});
+
+$carritoBoton.addEventListener("click", () => {
+  $carritoAviso.hidden = true;
+  dibujarCarrito();
+  $carrito.showModal();
+});
+document.getElementById("carrito-cerrar").addEventListener("click", () => $carrito.close());
+$carrito.addEventListener("click", evento => { if (evento.target === $carrito) $carrito.close(); });
+document.getElementById("carrito-vaciar").addEventListener("click", () => {
+  carrito = [];
+  guardarCarrito();
+  dibujarCarrito();
+});
+
+$carritoEnviar.addEventListener("click", () => {
+  const texto = mensajePedido();
+  copiarTexto(texto).then(() => {
+    $carritoAviso.textContent = `Copiamos tu pedido ♡ ${instruccionPegar()}`;
+  }).catch(() => {
+    $carritoAviso.textContent = `Copiá este mensaje y mandalo por DM:\n${texto}`;
+  }).finally(() => { $carritoAviso.hidden = false; });
+});
+
+dibujarCarrito();
 </script>
 </body>
 </html>
